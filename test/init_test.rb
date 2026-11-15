@@ -43,8 +43,8 @@ class InitTest < Minitest::Test
 
   def test_heroku
     new_dir do
-      system "git init --quiet"
-      system "git remote add heroku https://git.heroku.com/test.git"
+      system "git", "init", "--quiet", exception: true
+      system "git", "remote", "add", "heroku", "https://git.heroku.com/test.git", exception: true
       assert_works "--init"
       assert_match "$(heroku config:get DATABASE_URL)?sslmode=require", File.read(".pgsync.yml")
     end
