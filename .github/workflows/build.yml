@@ -8,7 +8,7 @@ jobs:
       matrix:
         include:
           - ruby: "4.0"
-            postgres: 18
+            postgres: 19
           - ruby: 2.7
             postgres: 9.6
     steps:
